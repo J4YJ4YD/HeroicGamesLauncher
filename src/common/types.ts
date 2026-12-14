@@ -298,6 +298,8 @@ export interface GameInfo {
   presetId?: string
   /** Launcher preset this game was discovered from. */
   sourcePresetId?: string
+  /** When the game was added to the store account (Unix seconds), if known. */
+  date_added?: number
   /** Store-specific id (e.g. Ubisoft game id) for scanned games. */
   storeGameId?: string
   /** Protocol URL used to launch a game through its store client. */

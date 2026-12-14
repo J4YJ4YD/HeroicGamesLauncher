@@ -1,6 +1,7 @@
 import {
   ArrowDownAZ,
   ArrowDownZA,
+  CalendarPlus,
   HardDrive,
   LayoutGrid,
   List,
@@ -58,6 +59,8 @@ export default React.memo(function ActionIcons({
     setSortDescending,
     sortInstalled,
     setSortInstalled,
+    sortByDateAdded,
+    setSortByDateAdded,
     showAlphabetFilter,
     onToggleAlphabetFilter
   } = useContext(LibraryContext)
@@ -147,6 +150,25 @@ export default React.memo(function ActionIcons({
               strokeWidth={sortInstalled ? 2.25 : undefined}
               fill={sortInstalled ? 'currentColor' : 'none'}
               fillOpacity={sortInstalled ? 0.15 : 0}
+            />
+          </button>
+        </Tooltip>
+        <Tooltip
+          content={t('library.sortByDateAdded', 'Sort by date added')}
+          asChild
+        >
+          <button
+            aria-label={t('library.sortByDateAdded', 'Sort by date added')}
+            className="FormControl__button"
+            data-tour="library-sort-date-added"
+            onClick={() => setSortByDateAdded(!sortByDateAdded)}
+          >
+            <Icon
+              glyph={CalendarPlus}
+              className="FormControl__segmentedLucideIcon"
+              strokeWidth={sortByDateAdded ? 2.25 : undefined}
+              fill={sortByDateAdded ? 'currentColor' : 'none'}
+              fillOpacity={sortByDateAdded ? 0.15 : 0}
             />
           </button>
         </Tooltip>

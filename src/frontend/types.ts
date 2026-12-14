@@ -297,6 +297,8 @@ export interface LibraryContextType {
   setSortDescending: (value: boolean) => void
   sortInstalled: boolean
   setSortInstalled: (value: boolean) => void
+  sortByDateAdded: boolean
+  setSortByDateAdded: (value: boolean) => void
   showSupportOfflineOnly: boolean
   setShowSupportOfflineOnly: (value: boolean) => void
   showThirdPartyManagedOnly: boolean

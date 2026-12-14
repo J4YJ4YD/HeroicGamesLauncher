@@ -279,6 +279,14 @@ export default React.memo(function Library(): JSX.Element {
     setSortInstalled(value)
   }
 
+  const [sortByDateAdded, setSortByDateAdded] = useState<boolean>(
+    JSON.parse(storage?.getItem('sortByDateAdded') || 'false') as boolean
+  )
+  function handleSortByDateAdded(value: boolean) {
+    storage.setItem('sortByDateAdded', JSON.stringify(value))
+    setSortByDateAdded(value)
+  }
+
   const backToTopElement = useRef(null)
 
   //Remember scroll position
@@ -720,6 +728,13 @@ export default React.memo(function Library(): JSX.Element {
 
     // sort
     library = library.sort((a, b) => {
+      if (sortByDateAdded) {
+        // Newest first. Games without a date (stores that don't provide one)
+        // go after the dated ones and keep the title order below.
+        const dateA = a.date_added ?? -1
+        const dateB = b.date_added ?? -1
+        if (dateA !== dateB) return dateB - dateA
+      }
       const gameA = sortTitle(a)
       const gameB = sortTitle(b)
       return sortDescending
@@ -744,6 +759,7 @@ export default React.memo(function Library(): JSX.Element {
     alphabetFilterLetter,
     sortDescending,
     sortInstalled,
+    sortByDateAdded,
     installing
   ])
 
@@ -779,6 +795,7 @@ export default React.memo(function Library(): JSX.Element {
         setShowNonAvailable: handleShowNonAvailable,
         setSortDescending: handleSortDescending,
         setSortInstalled: handleSortInstalled,
+        setSortByDateAdded: handleSortByDateAdded,
         showSupportOfflineOnly,
         setShowSupportOfflineOnly: handleShowSupportOfflineOnly,
         showThirdPartyManagedOnly,
@@ -795,6 +812,7 @@ export default React.memo(function Library(): JSX.Element {
         setShowItchioSoftwareOnly: handleShowItchioSoftwareOnly,
         sortDescending,
         sortInstalled,
+        sortByDateAdded,
         handleAddGameButtonClick: () => handleModal('', 'sideload', null),
         setShowCategories,
         showAlphabetFilter: showAlphabetFilter,

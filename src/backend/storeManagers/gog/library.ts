@@ -573,6 +573,9 @@ export default class GOGLibraryManager implements LibraryManager {
 
       if (!unifiedObject) continue
 
+      // When the game was added to the account, used by "Sort by date added"
+      unifiedObject.date_added = game.owned_since ?? game.date_created
+
       const oldData = library.get(unifiedObject.app_name)
       if (oldData) {
         unifiedObject.folder_name = oldData.folder_name

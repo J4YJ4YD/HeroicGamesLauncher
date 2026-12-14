@@ -26,6 +26,8 @@ const initialContext: LibraryContextType = {
   setSortDescending: () => null,
   sortInstalled: true,
   setSortInstalled: () => null,
+  sortByDateAdded: false,
+  setSortByDateAdded: () => null,
   showSupportOfflineOnly: false,
   setShowSupportOfflineOnly: () => null,
   showThirdPartyManagedOnly: false,

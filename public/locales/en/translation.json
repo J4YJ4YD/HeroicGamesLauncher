@@ -1044,6 +1044,7 @@
         "hideAlphabetFilter": "Hide alphabet filter",
         "showAlphabetFilter": "Show alphabet filter",
         "sortAscending": "Sort ascending",
+        "sortByDateAdded": "Sort by date added",
         "sortByStatus": "Sort by status",
         "sortDescending": "Sort descending",
         "toggleLayout": {
